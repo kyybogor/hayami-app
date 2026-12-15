@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1065029300131",
+    "project_id": "roket-apps-3a010",
+    "storage_bucket": "roket-apps-3a010.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1065029300131:android:a46dd1a1330ecb45417416",
+        "android_client_info": {
+          "package_name": "com.example.hayami_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHUGodnocu1psvMeCkJmlPA1IYUZSMFms"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

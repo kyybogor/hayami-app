@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hayami_app/Dashboard/dashboardscreen.dart';
+import 'package:hayami_app/Dashboard/dashboardsks.dart';
 import 'package:hayami_app/Login/forget.dart';
-import 'package:hayami_app/Login/otp.dart';
-import 'package:hayami_app/SignUp/dashboardSignUp.dart';
 import 'package:hayami_app/api/api_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,48 +17,66 @@ class _LoginPageState extends State<LoginPage> {
   bool _obscurePassword = true;
   bool _isLoading = false;
 
-  void _login() async {
-    final username = _usernameController.text.trim();
-    final password = _passwordController.text.trim();
+void _login() async {
+  final username = _usernameController.text.trim();
+  final password = _passwordController.text.trim();
 
-    // Validasi input
-    if (username.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Username dan password wajib diisi.")),
-      );
-      return;
-    }
+  if (username.isEmpty || password.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Username dan password wajib diisi.")),
+    );
+    return;
+  }
 
-    setState(() => _isLoading = true);
+  setState(() => _isLoading = true);
 
-    // Memanggil login API
-    final response = await ApiService.loginUser(username, password);
+  final response = await ApiService.loginUser(username, password);
 
-    setState(() => _isLoading = false);
+  setState(() => _isLoading = false);
 
-    if (response['status'] == 'success') {
-      final prefs = await SharedPreferences.getInstance();
+  if (response['status'] == 'success') {
+    final prefs = await SharedPreferences.getInstance();
+    final data = response['data'];
 
-      final idUser = response['data']?['id_user'];
-
-      print('ID User dari response: $idUser');
+    if (data != null) {
+      final idUser = data['id_user'];
+      final grup   = data['grup'];         // ← ambil nilai grup
+      final nmUser = data['nm_user'];
+      final cabang = data['id_cabang'];
+      final fUser  = data['f_user'];
 
       if (idUser != null) {
         await prefs.setString('id_user', idUser.toString());
       }
 
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const Dashboardscreen()),
-      );
-    } else {
-      // Menampilkan pesan error jika login gagal
-      String message = response['message'] ?? 'Login gagal.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      if (grup != null) {
+        await prefs.setString('grup', grup.toString());
+      }
+
+      if (nmUser != null) {
+        await prefs.setString('nm_user', nmUser.toString());
+      }
+
+      if (cabang != null) {
+        await prefs.setString('id_cabang', cabang.toString());
+      }
+
+      if (fUser != null) {
+        await prefs.setString('f_user', fUser.toString());
+      }
     }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const DashboardScreenSks()),
+    );
+  } else {
+    String message = response['message'] ?? 'Login gagal.';
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -70,30 +86,31 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             children: [
               Container(
-                height: 200,
-                width: double.infinity,
-                padding: const EdgeInsets.only(top: 50, left: 10, right: 10),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
-                  ),
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(50),
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Image.asset(
-                        'assets/image/nindo.png',
-                        height: 150,
-                        width: 150,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+  width: double.infinity,
+  padding: const EdgeInsets.only(top: 60, bottom: 40),
+  decoration: const BoxDecoration(
+    gradient: LinearGradient(
+      colors: [
+        Color(0xFF800000), // maroon gelap
+        Color(0xFF000000), // hitam
+      ],
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
+    borderRadius: BorderRadius.only(
+      bottomLeft: Radius.circular(50),
+    ),
+  ),
+  child: Center(
+    child: Image.asset(
+      'assets/image/sks.png', // path logo kamu
+      width: 180,   // logo lebih besar
+      height: 180,
+      fit: BoxFit.contain,
+    ),
+  ),
+),
+
               const SizedBox(height: 24),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -131,25 +148,16 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const LupaPasswordPage(),
-                            ),
-                          );
-                        },
-                        child: const Text("Lupa password?"),
-                      ),
-                    ),
+                    const SizedBox(height: 25),
                     Container(
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF2E7D32), Color(0xFF2E7D32)],
+                          colors: [
+                            Color(0xFF000000),
+                            Color(0xFF800000),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
                         ),
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -164,14 +172,13 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
                         child: _isLoading
-                            ? const CircularProgressIndicator(
-                                color: Colors.white)
+                            ? const CircularProgressIndicator(color: Colors.white)
                             : const Text(
                                 "MASUK",
                                 style: TextStyle(color: Colors.white),
                               ),
                       ),
-                    ),    
+                    ),
                   ],
                 ),
               ),

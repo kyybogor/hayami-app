@@ -228,7 +228,7 @@ class _DetailbelumdibayarState extends State<Detailbelumdibayar> {
       return;
     }
 
-    final url = Uri.parse("http://192.168.1.3/nindo/bayar_invoice.php");
+    final url = Uri.parse("http://192.168.1.3/nindo/mobile/bayar_invoice.php");
 
     final response = await http.post(url, body: {
       'id_so1': idSo1,
@@ -271,7 +271,7 @@ class _DetailbelumdibayarState extends State<Detailbelumdibayar> {
     final invoiceId = widget.invoice['id']?.toString().trim() ?? '';
     //print('InvoiceId: $invoiceId');
 
-    final url = Uri.parse("http://192.168.1.3/nindo/barang_keluar.php");
+    final url = Uri.parse("http://192.168.1.3/nindo/mobile/barang_keluar.php");
 
     try {
       final response = await http.get(url);

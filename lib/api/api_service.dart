@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String _baseUrl = 'http://192.168.1.3/nindo/login_mobile.php';
+  static const String _baseUrl = 'https://meroketbossku.com/sistem/mobile/login_mobile.php';
 
   static Future<Map<String, dynamic>> loginUser(String username, String password) async {
     try {
@@ -18,7 +18,6 @@ class ApiService {
       );
 
       if (response.statusCode == 200) {
-        // Pastikan response body adalah JSON dan valid
         try {
           return json.decode(response.body);
         } catch (e) {

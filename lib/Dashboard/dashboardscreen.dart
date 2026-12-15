@@ -9,6 +9,8 @@ import 'package:hayami_app/Pembelian/tagihanpembelian.dart';
 import 'package:hayami_app/Penjualan/penjualanscreen.dart';
 import 'package:hayami_app/akun/akunscreen.dart';
 import 'package:hayami_app/assetetap/assetetap.dart';
+import 'package:hayami_app/barangkeluarbaru/barang_keluar_rokok.dart';
+import 'package:hayami_app/barangmasukbaru/barang_masuk_rokok.dart';
 import 'package:hayami_app/belumdibayar/belumdibayarscreen.dart';
 import 'package:hayami_app/biaya/biayascreen.dart';
 import 'package:hayami_app/customer/customer.dart';
@@ -44,12 +46,12 @@ class _DashboardscreenState extends State<Dashboardscreen> {
   final List<Map<String, dynamic>> menuItems = [
     {
       'icon': Icons.shopping_bag,
-      'label': 'Penjualan',
+      'label': 'Inbound',
       'color': Colors.redAccent
     },
     {
       'icon': Icons.shopping_cart,
-      'label': 'Pembelian',
+      'label': 'Outbound',
       'color': Colors.blueAccent
     },
     {'icon': Icons.money_off, 'label': 'Piutang', 'color': Colors.orangeAccent},
@@ -117,17 +119,17 @@ class _DashboardscreenState extends State<Dashboardscreen> {
                   return InkWell(
                     onTap: () {
                       switch (item['label']) {
-                        case 'Penjualan':
+                        case 'Inbound':
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (_) => const BelumDibayar()));
+                                  builder: (_) => BarangMasukRokok()));
                           break;
-                        case 'Pembelian':
+                        case 'Outbound':
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (_) => const BelumDibayarPembelian()));
+                                  builder: (_) => BarangKeluarRokok()));
                           break;
                         case 'Piutang':
                           Navigator.push(

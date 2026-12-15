@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hayami_app/Login/loginScreen.dart';
+import 'package:animated_text_kit/animated_text_kit.dart';
 
 class Splashscreen extends StatefulWidget {
   const Splashscreen({super.key});
@@ -29,7 +30,7 @@ class _SplashscreenState extends State<Splashscreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const LoginPage()),
@@ -50,24 +51,40 @@ class _SplashscreenState extends State<Splashscreen>
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Color(0xFF1B5E20), // Biru terang
-              Color(0xFF43A047), // Biru tua
+              Color(0xFF800000), // merah maroon gelap
+              Color(0xFF4B0000), // variasi maroon lebih gelap
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
         ),
-        child: Center(
-          child: FadeTransition(
-            opacity: _animation,
+        child: FadeTransition(
+          opacity: _animation,
+          child: SizedBox.expand(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                // Tambahkan gambar di atas teks
                 Image.asset(
-                  'assets/image/nindo.png',
-                  width: 280,
+                  'assets/image/logo sks png.png', // ganti sesuai path gambar kamu
+                  width: 500,
+                  height: 500,
                 ),
-                const SizedBox(height: 30),
+                AnimatedTextKit(
+                  repeatForever: false,
+                  totalRepeatCount: 1,
+                  animatedTexts: [
+                    TyperAnimatedText(
+                      'Welcome',
+                      textStyle: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                      ),
+                      speed: Duration(milliseconds: 150),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
                 const CircularProgressIndicator(
                   color: Colors.white,
                   strokeWidth: 2,

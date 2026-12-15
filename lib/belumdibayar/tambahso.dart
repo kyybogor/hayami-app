@@ -64,7 +64,7 @@ bool isFormValid() {
 }
 
 Future<void> fetchCustomers() async {
-  final res = await http.get(Uri.parse('http://192.168.1.3/nindo/customer_mobile.php'));
+  final res = await http.get(Uri.parse('http://192.168.1.3/nindo/mobile/customer_mobile.php'));
   if (res.statusCode == 200) {
     List<dynamic> data = json.decode(res.body);
     print(data); // Tambahkan print untuk debug
@@ -76,7 +76,7 @@ Future<void> fetchCustomers() async {
 
 
 Future<void> fetchBanks() async {
-  final res = await http.get(Uri.parse('http://192.168.1.3/nindo/bank_mobile.php'));
+  final res = await http.get(Uri.parse('http://192.168.1.3/nindo/mobile/bank_mobile.php'));
   if (res.statusCode == 200) {
     List<dynamic> data = json.decode(res.body);
     setState(() {
@@ -86,7 +86,7 @@ Future<void> fetchBanks() async {
 }
 
 Future<void> fetchSales() async {
-  final res = await http.get(Uri.parse('http://192.168.1.3/nindo/sales.php'));
+  final res = await http.get(Uri.parse('http://192.168.1.3/nindo/mobile/sales.php'));
   if (res.statusCode == 200) {
     List<dynamic> data = json.decode(res.body);
     setState(() {
@@ -96,7 +96,7 @@ Future<void> fetchSales() async {
 }
 
   Future<void> fetchProducts() async {
-    final response = await http.get(Uri.parse('http://192.168.1.3/nindo/product.php/'));
+    final response = await http.get(Uri.parse('http://192.168.1.3/nindo/mobile/product.php/'));
 
     if (response.statusCode == 200) {
       List<dynamic> data = json.decode(response.body);
@@ -177,7 +177,7 @@ Future<void> saveCustomerData() async {
       }).toList();
 
       final body = jsonEncode({"so1": so1, "so2": so2});
-      final url = Uri.parse("http://192.168.1.3/nindo/input_so_mobile.php");
+      final url = Uri.parse("http://192.168.1.3/nindo/mobile/input_so_mobile.php");
       final response = await http.post(url,
           headers: {"Content-Type": "application/json"}, body: body);
 
